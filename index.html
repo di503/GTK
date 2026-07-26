@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rate the Website — платформа для оцінки та відкриття найкращих веб-сайтів">
+  <title>Rate the Website</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23667eea'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ==================== PROFILE PAGE ==================== -->
+  <section id="page-profile" class="page">
+    <header class="app-header">
+      <button id="btn-back-profile" class="btn-icon" title="Назад">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <h2 id="profile-title">Профіль</h2>
+      <div style="width: 40px;"></div>
+    </header>
+    
+    <div class="content-wrapper">
+      <div class="profile-header glass-card">
+        <div class="profile-avatar-wrapper" id="profile-avatar"></div>
+        <h2 id="profile-nickname" class="profile-nickname"></h2>
+        <div id="profile-country" class="profile-country"></div>
+      </div>
+      <h3 style="margin-top: 20px; font-weight: 500;" data-i18n="posts">Пости:</h3>
+      <div id="profile-posts-container" class="posts-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ADMIN PANEL PAGE ==================== -->
+  <section id="page-admin" class="page">
+    <header class="app-header">
+      <button id="btn-back-admin" class="btn-icon" title="Назад">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <h2>Адмін Панель</h2>
+      <div style="width: 40px;"></div>
+    </header>
+    
+    <div class="content-wrapper">
+      <div class="glass-card admin-stats" style="margin-bottom: 20px;">
+        <div class="stat-box">
+          <span class="stat-label">Всього акаунтів</span>
+          <span class="stat-value" id="admin-stat-users">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Всього постів</span>
+          <span class="stat-value" id="admin-stat-posts">0</span>
+        </div>
+      </div>
+      
+      <h3 style="font-weight: 500; margin-bottom: 10px;">Всі Акаунти</h3>
+      <div id="admin-users-list" class="admin-users-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== REGISTRATION PAGE ==================== -->
+  <section id="page-register" class="page active">
+    <div class="page-center">
+      <div class="register-logo">
+        <div class="logo-glow">
+          <svg class="logo-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h1 class="app-title">Rate the Website</h1>
+        <p class="register-subtitle" data-i18n="registerSubtitle">Оцінюйте та відкривайте найкращі сайти</p>
+      </div>
+      <div class="glass-card register-card">
+        <h2 data-i18n="register">Реєстрація</h2>
+        <div class="form-group">
+          <label for="reg-nickname" data-i18n="nickname">Нікнейм</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <input type="text" id="reg-nickname" data-i18n-placeholder="nicknamePlaceholder" placeholder="Введіть нікнейм" maxlength="20" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-password" data-i18n="password">Пароль</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24"><path d="M12 2C9.24 2 7 4.24 7 7v3H6c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8c0-1.1-.9-2-2-2h-1V7c0-2.76-2.24-5-5-5zm3 8H9V7c0-1.66 1.34-3 3-3s3 1.34 3 3v3zm-3 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+            <input type="password" id="reg-password" placeholder="Введіть пароль" autocomplete="current-password">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-country" data-i18n="country">Країна</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            <select id="reg-country">
+              <option value="" data-i18n="selectCountry">Оберіть країну</option>
+              <option value="Україна">Україна</option>
+              <option value="USA">USA</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Deutschland">Deutschland</option>
+              <option value="France">France</option>
+              <option value="España">España</option>
+              <option value="Italia">Italia</option>
+              <option value="Polska">Polska</option>
+              <option value="日本">日本</option>
+              <option value="Canada">Canada</option>
+              <option value="Brasil">Brasil</option>
+              <option value="Australia">Australia</option>
+              <option value="한국">한국</option>
+              <option value="Türkiye">Türkiye</option>
+              <option value="India">India</option>
+              <option value="Česko">Česko</option>
+              <option value="Sverige">Sverige</option>
+              <option value="Norge">Norge</option>
+              <option value="Suomi">Suomi</option>
+              <option value="Nederland">Nederland</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Device Password Display -->
+        <div class="device-password-box glass-card" style="margin-bottom:20px; padding:15px; text-align:center;">
+          <span style="font-size:12px; color:var(--text-muted); text-transform:uppercase;">Пароль вашого пристрою:</span><br>
+          <strong id="display-device-password" style="font-size:18px; color:var(--accent-color); user-select:all; display:inline-block; padding:5px 10px; background:rgba(0,0,0,0.2); border-radius:4px;"></strong>
+          <p style="font-size:11px; margin-top:5px; color:var(--text-muted);">Скопіюйте його в поле "Пароль" для входу або реєстрації.</p>
+        </div>
+
+        <div class="form-group captcha-group">
+          <label data-i18n="captcha">Капча</label>
+          <div class="captcha-wrapper">
+            <canvas id="captcha-canvas" width="200" height="60"></canvas>
+            <button type="button" id="btn-refresh-captcha" class="btn-icon btn-captcha-refresh" title="Оновити капчу">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </button>
+          </div>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>
+            <input type="text" id="captcha-input" data-i18n-placeholder="captchaPlaceholder" placeholder="Введіть текст з картинки" maxlength="6" autocomplete="off">
+          </div>
+        </div>
+        <button id="btn-register" class="btn-primary btn-lg" data-i18n="registerBtn">Зареєструватися</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEED PAGE ==================== -->
+  <section id="page-feed" class="page">
+    <header class="feed-header">
+      <button id="btn-logout" class="btn-icon" title="Вийти">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+        <span class="btn-label" data-i18n="logout">Вийти</span>
+      </button>
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.65" y1="16.65" x2="21" y2="21"/></svg>
+        <input type="text" id="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Пошук сайтів..." autocomplete="off">
+      </div>
+      <div class="header-actions">
+        <button id="btn-create" class="btn-primary btn-create">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          <span data-i18n="createPost">Створити Пост</span>
+        </button>
+        <button id="btn-settings" class="btn-icon" title="Налаштування">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.22-.07.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="feed-content">
+      <div id="posts-container" class="posts-grid"></div>
+      <div id="empty-feed" class="empty-state">
+        <svg class="empty-icon" viewBox="0 0 24 24"><path d="M20 6H12l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 14H4V6h7.17l2 2H20v12zm-8-4h2v2h-2v-2zm0-6h2v4h-2V10z"/></svg>
+        <p data-i18n="emptyFeed">Стрічка порожня. Створіть перший пост!</p>
+      </div>
+      <div id="no-results" class="empty-state hidden">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.65" y1="16.65" x2="21" y2="21"/></svg>
+        <p data-i18n="noResults">Нічого не знайдено</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== CREATE POST PAGE ==================== -->
+  <section id="page-create" class="page">
+    <div class="page-center">
+      <div class="glass-card form-card">
+        <div class="form-header">
+          <button id="btn-cancel-create" class="btn-back">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+            <span data-i18n="cancel">Скасувати</span>
+          </button>
+          <h2 id="form-title" data-i18n="createPost">Створити Пост</h2>
+          <div class="spacer"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="post-url" data-i18n="siteUrl">Сайт (посилання)</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+            <input type="url" id="post-url" placeholder="https://example.com" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="rating">Яку даєте оцінку сайту</label>
+          <div class="star-rating" id="star-rating">
+            <svg class="star" data-value="1" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" data-value="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" data-value="3" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" data-value="4" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" data-value="5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span class="rating-value" id="rating-text"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="post-description" data-i18n="aboutSite">Про сайт</label>
+          <textarea id="post-description" rows="5" data-i18n-placeholder="aboutSitePlaceholder" placeholder="Розкажіть про цей сайт..."></textarea>
+        </div>
+
+        <button id="btn-publish" class="btn-primary btn-lg">
+          <span id="btn-publish-text" data-i18n="publish">Опублікувати</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SETTINGS PAGE ==================== -->
+  <section id="page-settings" class="page">
+    <div class="page-center">
+      <div class="glass-card settings-card">
+        <div class="form-header">
+          <button id="btn-back-settings" class="btn-back">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+            <span data-i18n="back">Назад</span>
+          </button>
+          <h2 data-i18n="settings">Налаштування</h2>
+          <div class="spacer"></div>
+        </div>
+
+        <!-- User Info -->
+        <div class="settings-section">
+          <h3 data-i18n="account">Акаунт</h3>
+          <div class="user-info-card">
+            <div class="user-avatar-wrapper" id="avatar-wrapper">
+              <input type="file" id="avatar-input" accept="image/*" class="hidden">
+              <div class="user-avatar-large" id="avatar-display">
+                <svg class="icon-xl" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              </div>
+              <button class="btn-icon btn-avatar-upload" id="btn-upload-avatar" title="Змінити аватарку">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              </button>
+            </div>
+            <div class="user-details">
+              <p class="user-name" id="settings-username">—</p>
+              <p class="user-country" id="settings-country">—</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Theme -->
+        <div class="settings-section">
+          <h3 data-i18n="theme">Тема</h3>
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-theme="dark" id="theme-dark">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.42 2.26-4.4A9.06 9.06 0 0 0 12 3z"/></svg>
+              <span data-i18n="darkTheme">Темна</span>
+            </button>
+            <button class="toggle-btn" data-theme="light" id="theme-light">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+              <span data-i18n="lightTheme">Світла</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Language -->
+        <div class="settings-section">
+          <h3 data-i18n="language">Мова</h3>
+          <div class="toggle-group lang-group">
+            <button class="toggle-btn active" data-lang="uk" id="lang-uk">
+              <span>UA</span>
+              <span>Українська</span>
+            </button>
+            <button class="toggle-btn" data-lang="en" id="lang-en">
+              <span>EN</span>
+              <span>English</span>
+            </button>
+            <button class="toggle-btn" data-lang="de" id="lang-de">
+              <span>DE</span>
+              <span>Deutsch</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="btn-admin-panel" class="btn-primary btn-block hidden" style="margin-top:20px; background:var(--delete-color); font-family:var(--font); font-size:16px; border-radius:var(--radius-sm); border:none; padding:12px; cursor:pointer; color:#fff; transition:var(--transition); width:100%;">
+          Панель Адміністратора
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="Data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
